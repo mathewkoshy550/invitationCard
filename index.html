@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#FBF6EE">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Mathew &amp; Anjana">
+    <meta name="description" content="Mathew Koshy &amp; Anjana Santhosh invite you to celebrate their wedding on 3 January 2027, Thiruvananthapuram.">
+    <meta property="og:title" content="Mathew &amp; Anjana · 3 January 2027">
+    <meta property="og:description" content="Together with their families, they invite you to celebrate their wedding.">
+    <title>Mathew &amp; Anjana · Wedding Invitation</title>
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="is-locked">
+
+    <canvas id="petals" aria-hidden="true"></canvas>
+    <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+    <!-- ============ INTRO ============ -->
+    <div class="intro" id="intro" role="button" tabindex="0" aria-label="Open the invitation">
+        <div class="intro__door intro__door--l"><div class="branch branch--bl" data-branch="23"></div></div>
+        <div class="intro__door intro__door--r"><div class="branch branch--tr" data-branch="11:flip"></div></div>
+        <div class="intro__center">
+            <div class="seal">
+                <div class="seal__wreath" aria-hidden="true"></div>
+                <div class="monogram" aria-hidden="true"><span>M</span><i>&amp;</i><span>A</span></div>
+            </div>
+            <p class="intro__names">Mathew <i>&amp;</i> Anjana</p>
+            <p class="intro__date">03 · 01 · 2027</p>
+            <p class="intro__hint"><span>Tap to open</span></p>
+        </div>
+    </div>
+
+    <main class="page" id="page">
+
+        <!-- ============ HERO ============ -->
+        <header class="hero" id="top">
+            <div class="branch branch--tr" data-branch="11:flip"></div>
+            <div class="branch branch--bl" data-branch="23"></div>
+
+            <div class="hero__inner">
+                <p class="eyebrow reveal">The Wedding of</p>
+                <h1 class="names">
+                    <span class="reveal reveal--zoom" style="--d:.15s">
+                        <span class="name">Mathew</span>
+                        <span class="surname">Koshy</span>
+                    </span>
+                    <span class="amp reveal" style="--d:.35s">&amp;</span>
+                    <span class="reveal reveal--zoom" style="--d:.5s">
+                        <span class="name">Anjana</span>
+                        <span class="surname">Santhosh</span>
+                    </span>
+                </h1>
+                <p class="hero__quote reveal" style="--d:.7s">
+                    “I have found the one whom my soul loves”
+                    <cite>Song of Solomon 3:4</cite>
+                </p>
+                <div class="hero__date reveal" style="--d:.9s">
+                    <span>Sunday</span>
+                    <b>3 January 2027</b>
+                    <span>Thiruvananthapuram</span>
+                </div>
+            </div>
+            <a class="scroll-cue" href="#invite" aria-label="Scroll down"><span></span></a>
+        </header>
+
+        <!-- ============ INVITATION ============ -->
+        <section class="section invite" id="invite">
+            <p class="eyebrow reveal">Together with their families</p>
+            <div class="orn reveal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l3 10-3 10-3-10z" fill="currentColor"/></svg></div>
+
+            <div class="family reveal">
+                <h2 class="fname">Mathew Koshy</h2>
+                <p class="fparents"><small>S/O</small> M. Koshy Abraham <span>&amp;</span> Mini Vengal</p>
+            </div>
+            <p class="and reveal">&amp;</p>
+            <div class="family reveal">
+                <h2 class="fname">Anjana Santhosh</h2>
+                <p class="fparents"><small>D/O</small> Santhosh Pathrose <span>&amp;</span> Suja Dominic</p>
+            </div>
+
+            <p class="invite__line reveal">invite you to celebrate<br>their wedding</p>
+        </section>
+
+        <!-- ============ COUNTDOWN ============ -->
+        <section class="section countdown" id="countdown">
+            <p class="eyebrow reveal">Counting down</p>
+            <h2 class="title reveal">Until we say <em>I do</em></h2>
+            <div class="cd reveal" id="cd" style="--d:.15s">
+                <div class="cd__unit"><span class="cd__num" id="cdDays">00</span><span class="cd__lbl">Days</span></div>
+                <div class="cd__unit"><span class="cd__num" id="cdHours">00</span><span class="cd__lbl">Hours</span></div>
+                <div class="cd__unit"><span class="cd__num" id="cdMins">00</span><span class="cd__lbl">Minutes</span></div>
+                <div class="cd__unit"><span class="cd__num" id="cdSecs">00</span><span class="cd__lbl">Seconds</span></div>
+            </div>
+            <p class="cd__done" id="cdDone" hidden>Today is the day. Join us in celebration.</p>
+        </section>
+
+        <!-- ============ SAVE THE DATE ============ -->
+        <section class="section save" id="save">
+            <p class="eyebrow reveal">Save the date</p>
+            <h2 class="title reveal">Sunday, <em>3rd January</em></h2>
+            <div class="cal reveal" style="--d:.1s">
+                <div class="cal__head">January 2027</div>
+                <div class="cal__week" aria-hidden="true">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="cal__days" id="calDays" role="grid" aria-label="January 2027"></div>
+            </div>
+            <button class="btn btn--ghost reveal" id="addToCal" type="button" style="--d:.2s">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13.5v4M10 15.5h4"/></svg>
+                Add to my calendar
+            </button>
+        </section>
+
+        <!-- ============ VENUE & MAP ============ -->
+        <section class="section venue" id="venue">
+            <p class="eyebrow reveal">The celebration</p>
+            <h2 class="title reveal">Ceremony <em>&amp;</em> Reception</h2>
+
+            <div class="stage reveal">
+                <div class="stage__icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8v4M10 3.6h4"/><path d="M12 6l5 4v11H7V10z"/><path d="M10 21v-4.5a2 2 0 014 0V21"/><path d="M7 14.5H3.5V21H7M17 14.5h3.5V21H17"/></svg>
+                </div>
+                <p class="stage__time">10:30 <small>AM</small></p>
+                <h3 class="stage__title">Wedding Ceremony</h3>
+                <p class="stage__place">St. Mary’s &amp; St. Jude<br>Orthodox Syrian Church</p>
+                <p class="stage__sub">Menamkulam, Kazhakuttam</p>
+            </div>
+
+            <div class="stage stage--next reveal">
+                <div class="stage__icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12c0 4-2 7-6 7S6 8 6 4z"/><path d="M12 11v9M8 20h8"/></svg>
+                </div>
+                <p class="stage__time">12:30 <small>PM onwards</small></p>
+                <h3 class="stage__title">Reception</h3>
+                <p class="stage__place">TICC, Greenfield Stadium</p>
+                <p class="stage__sub">Karyavattom</p>
+            </div>
+
+            <div class="map reveal">
+                <iframe id="mapFrame" title="Map to TICC, Greenfield Stadium, Karyavattom" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            </div>
+            <a class="btn reveal" id="directionsBtn" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11.2A7 7 0 005 9.8C5 15.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>
+                Get Directions
+            </a>
+        </section>
+
+        <!-- ============ DRESS CODE ============ -->
+        <section class="section dress" id="dress">
+            <p class="eyebrow reveal">Pastel elegance</p>
+            <h2 class="title reveal">Dress Code Palette</h2>
+            <p class="lead reveal">We would love to see you in soft pastel shades.</p>
+            <div class="swatches reveal" style="--d:.1s">
+                <div class="sw" style="--c:#CDB9EE"><span class="sw__sq"></span><span class="sw__shades"><i></i><i></i></span><span class="sw__name">Lavender</span></div>
+                <div class="sw" style="--c:#F9BFD0"><span class="sw__sq"></span><span class="sw__shades"><i></i><i></i></span><span class="sw__name">Blush</span></div>
+                <div class="sw" style="--c:#B9E3C6"><span class="sw__sq"></span><span class="sw__shades"><i></i><i></i></span><span class="sw__name">Mint</span></div>
+                <div class="sw" style="--c:#FAE6A0"><span class="sw__sq"></span><span class="sw__shades"><i></i><i></i></span><span class="sw__name">Butter</span></div>
+                <div class="sw" style="--c:#B8DAF5"><span class="sw__sq"></span><span class="sw__shades"><i></i><i></i></span><span class="sw__name">Sky</span></div>
+            </div>
+        </section>
+
+        <!-- ============ GALLERY ============ -->
+        <section class="section gallery" id="gallery">
+            <p class="eyebrow reveal">Moments</p>
+            <h2 class="title reveal">Our Gallery</h2>
+            <div class="gallery__grid">
+                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-one/1000/1300"><img loading="lazy" decoding="async" width="600" height="780" src="https://picsum.photos/seed/ma-one/600/780" alt="Gallery photo 1"></button></figure>
+                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-two/1000/1000"><img loading="lazy" decoding="async" width="600" height="600" src="https://picsum.photos/seed/ma-two/600/600" alt="Gallery photo 2"></button></figure>
+                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-three/1000/1200"><img loading="lazy" decoding="async" width="600" height="720" src="https://picsum.photos/seed/ma-three/600/720" alt="Gallery photo 3"></button></figure>
+                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-four/1000/1400"><img loading="lazy" decoding="async" width="600" height="840" src="https://picsum.photos/seed/ma-four/600/840" alt="Gallery photo 4"></button></figure>
+                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-five/1000/1100"><img loading="lazy" decoding="async" width="600" height="660" src="https://picsum.photos/seed/ma-five/600/660" alt="Gallery photo 5"></button></figure>
+                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-six/1000/1300"><img loading="lazy" decoding="async" width="600" height="780" src="https://picsum.photos/seed/ma-six/600/780" alt="Gallery photo 6"></button></figure>
+            </div>
+        </section>
+
+        <!-- ============ INVITATION CARD ============ -->
+        <section class="section card" id="card">
+            <p class="eyebrow reveal">With love</p>
+            <h2 class="title reveal">Our Invitation</h2>
+            <button class="invcard reveal" type="button" data-lightbox="invite" data-full="assets/invitation-card.jpg" style="--d:.1s" aria-label="View invitation card full screen">
+                <img loading="lazy" decoding="async" width="768" height="1092" src="assets/invitation-card.jpg" alt="Wedding invitation of Mathew Koshy and Anjana Santhosh">
+            </button>
+            <p class="hint reveal">Tap the card to view it larger</p>
+        </section>
+
+        <!-- ============ RSVP ============ -->
+        <section class="section rsvp" id="rsvp">
+            <p class="eyebrow reveal">Kindly respond</p>
+            <h2 class="title reveal">Will you <em>join us?</em></h2>
+            <form class="rsvp__form reveal" id="rsvpForm" style="--d:.1s" novalidate>
+                <label class="field">
+                    <span>Your name</span>
+                    <input type="text" name="name" autocomplete="name" placeholder="Full name" required>
+                </label>
+                <div class="field">
+                    <span>Attending?</span>
+                    <div class="choice">
+                        <label><input type="radio" name="attending" value="yes" checked><b>Joyfully accept</b></label>
+                        <label><input type="radio" name="attending" value="no"><b>Regretfully decline</b></label>
+                    </div>
+                </div>
+                <label class="field" id="guestsField">
+                    <span>Number of guests</span>
+                    <select name="guests">
+                        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+                    </select>
+                </label>
+                <button class="btn btn--gold" type="submit">Send RSVP</button>
+                <p class="rsvp__status" id="rsvpStatus" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="footer">
+            <div class="footer__mono" aria-hidden="true">M <i>&amp;</i> A</div>
+            <p class="footer__names">Mathew Koshy &amp; Anjana Santhosh</p>
+            <p class="footer__date">3 January 2027</p>
+            <p class="footer__thanks">Thank you for being part of our story.</p>
+        </footer>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button class="lb__btn lb__close" type="button" aria-label="Close">&times;</button>
+        <button class="lb__btn lb__nav lb__prev" type="button" aria-label="Previous">&#8249;</button>
+        <img alt="">
+        <button class="lb__btn lb__nav lb__next" type="button" aria-label="Next">&#8250;</button>
+    </div>
+
+</body>
+</html>
