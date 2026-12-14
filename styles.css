@@ -102,6 +102,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- botanical branches ---------- */
 .branch { position: absolute; width: min(64vw, 300px); pointer-events: none; will-change: transform; }
+.intro .branch { width: min(42vw, 195px); }
 .branch svg { display: block; width: 100%; height: auto; animation: sway 8s ease-in-out infinite alternate; }
 .branch--tr { top: -14px; right: -30px; transform: translate3d(0, calc(var(--sy, 0) * -.1px), 0); }
 .branch--tr svg { transform-origin: 100% 0; }
@@ -221,9 +222,9 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .cal__week span { padding: .5rem 0; font: 500 .58rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 .day { position: relative; isolation: isolate; aspect-ratio: 1; display: grid; place-items: center; font: 500 1.2rem var(--serif); color: var(--ink); }
 .day--off { visibility: hidden; }
-.day.is-date { color: var(--wine-deep); font-weight: 700; font-size: 1.3rem; }
+.day.is-date { color: var(--wine-deep); font-weight: 700; font-size: 1.3rem; font-variant-numeric: lining-nums; }
 .day.is-date::before {
-    content: ""; position: absolute; inset: -9px -8px -7px; z-index: -1;
+    content: ""; position: absolute; inset: -5px -6px -11px; z-index: -1;
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F7B6C5' stroke='%23EE98AD' stroke-width='.5' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
     animation: beat 2.4s ease-in-out infinite;
 }
@@ -302,7 +303,20 @@ html.js .reveal.in { opacity: 1; transform: none; }
 .choice input:checked + b { background: var(--gold-soft); color: var(--wine-deep); border-color: var(--gold-soft); }
 .choice input:focus-visible + b { outline: 2px solid #fff; outline-offset: 2px; }
 .rsvp__status { min-height: 1.6em; margin-top: 1rem; font-style: italic; color: var(--gold-soft); }
-.rsvp__form.is-decline #guestsField { display: none; }
+
+/* ---------- music toggle ---------- */
+.music {
+    position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 70;
+    width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%;
+    color: var(--wine); background: rgba(255, 252, 247, .92); border: 1px solid rgba(184, 151, 90, .6);
+    box-shadow: 0 10px 24px -8px rgba(74, 31, 44, .45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+.music[hidden] { display: none; }
+.music svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.music__off { opacity: 0; }
+.music[aria-pressed="false"] .music__off { opacity: 1; }
+.music[aria-pressed="true"]::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1px solid var(--gold); animation: ring 2.6s ease-out infinite; }
+@keyframes ring { from { transform: scale(.9); opacity: .8; } to { transform: scale(1.25); opacity: 0; } }
 
 /* ---------- footer ---------- */
 .footer { padding: 64px 28px max(56px, env(safe-area-inset-bottom)); text-align: center; color: #E9DAC4; background: #331622; }

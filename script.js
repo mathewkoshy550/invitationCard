@@ -3,9 +3,8 @@
 const CONFIG = {
     eventStart: '2027-01-03T10:30:00+05:30',
     mapQuery: 'TICC Convention Centre, Greenfield Stadium, Karyavattom, Thiruvananthapuram',
-    // WhatsApp number for RSVPs, country code first, digits only (e.g. '919876543210').
-    // Left empty, WhatsApp opens and lets the guest pick the chat.
-    rsvpPhone: '',
+    // WhatsApp number for RSVPs, country code first, digits only.
+    rsvpPhone: '919074927275',
 };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -102,11 +101,12 @@ function buildArt() {
 }
 
 /* ================= Intro ================= */
-function initIntro(onOpen) {
+function initIntro(onOpen, onTap) {
     const intro = $('#intro');
     const open = () => {
         if (intro.classList.contains('open')) return;
         intro.classList.add('open');
+        if (onTap) onTap(); // inside the user gesture, so mobile browsers allow audio
         setTimeout(() => { document.body.classList.remove('is-locked'); onOpen(); }, 600);
         setTimeout(() => intro.classList.add('done'), 1900);
     };
@@ -323,18 +323,85 @@ function initLightbox() {
 /* ================= RSVP (opens WhatsApp with a prefilled message) ================= */
 function initRSVP() {
     const form = $('#rsvpForm'), status = $('#rsvpStatus');
-    form.addEventListener('change', () => form.classList.toggle('is-decline', form.attending.value === 'no'));
     form.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = form.name.value.trim();
         if (!name) { status.textContent = 'Please enter your name.'; form.name.focus(); return; }
         const yes = form.attending.value === 'yes';
         const msg = yes
-            ? `Hello! This is ${name}. I will be joining the wedding of Mathew & Anjana on 3 January 2027 (${form.guests.value} guest${form.guests.value === '1' ? '' : 's'}). Congratulations!`
+            ? `Hello! This is ${name}. I will be joining the wedding of Mathew & Anjana on 3 January 2027 Congratulations!`
             : `Hello! This is ${name}. I'm sorry, I won't be able to join the wedding of Mathew & Anjana on 3 January 2027, but we are sending our love and blessings.`;
         window.open(`https://wa.me/${CONFIG.rsvpPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
         status.textContent = yes ? 'Thank you! We cannot wait to celebrate with you.' : 'Thank you for letting us know. You will be missed.';
     });
+}
+
+/* ================= Music (soft generative piano-pad, no audio file; volume follows the phone) ================= */
+function initMusic() {
+    const btn = $('#music');
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return { start() {}, reveal() {} };
+    let ctx, master, bus, timer, on = false, nextT = 0, bar = 0;
+    const BEAT = .78;
+    const CHORDS = [
+        [130.81, 261.63, 329.63, 392.00, 493.88],   // Cmaj7
+        [110.00, 220.00, 261.63, 329.63, 392.00],   // Am7
+        [87.31, 174.61, 261.63, 329.63, 440.00],    // Fmaj7 (add6)
+        [98.00, 196.00, 246.94, 293.66, 392.00],    // G
+    ];
+    const ARP = [1, 2, 3, 4, 3, 2, 3, 4];
+
+    const tone = (f, t, dur, vol, attack, type = 'sine') => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.value = f;
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(vol, t + attack);
+        g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+        o.connect(g); g.connect(bus);
+        o.start(t); o.stop(t + dur + .1);
+    };
+    const schedule = () => {
+        while (nextT < ctx.currentTime + 1.2) {
+            const ch = CHORDS[bar % CHORDS.length];
+            tone(ch[0], nextT, BEAT * 4.4, .16, .5);                        // bass
+            [1, 2, 3].forEach((i) => tone(ch[i], nextT, BEAT * 4.6, .05, 1.2)); // pad
+            ARP.forEach((n, i) => tone(ch[n] * 2, nextT + i * BEAT / 2, 1.8, .07 + (i % 4 ? 0 : .03), .015));
+            nextT += BEAT * 4; bar++;
+        }
+    };
+    const build = () => {
+        ctx = new AC();
+        master = ctx.createGain(); master.gain.value = 0;
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
+        bus = ctx.createGain();
+        const dly = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain();
+        dly.delayTime.value = BEAT * .75; fb.gain.value = .38; wet.gain.value = .4;
+        bus.connect(lp); bus.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(wet); wet.connect(lp);
+        lp.connect(master); master.connect(ctx.destination);
+    };
+    const play = () => {
+        if (!ctx) build();
+        ctx.resume();
+        if (!on) { nextT = ctx.currentTime + .1; on = true; }
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.setTargetAtTime(.6, ctx.currentTime, .8);
+        schedule(); clearInterval(timer); timer = setInterval(schedule, 400);
+        set(true);
+    };
+    const stop = () => {
+        on = false; clearInterval(timer);
+        if (ctx) { master.gain.setTargetAtTime(0, ctx.currentTime, .25); setTimeout(() => { if (!on) ctx.suspend(); }, 1200); }
+        set(false);
+    };
+    const set = (v) => { btn.setAttribute('aria-pressed', v); btn.setAttribute('aria-label', v ? 'Turn music off' : 'Turn music on'); };
+
+    btn.addEventListener('click', () => (on ? stop() : play()));
+    document.addEventListener('visibilitychange', () => {
+        if (!ctx || !on) return;
+        if (document.hidden) { clearInterval(timer); ctx.suspend(); }
+        else { ctx.resume(); nextT = ctx.currentTime + .1; timer = setInterval(schedule, 400); }
+    });
+    return { start: play, reveal() { btn.hidden = false; } };
 }
 
 /* ================= Boot ================= */
@@ -346,5 +413,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initLightbox();
     initRSVP();
     initScroll();
-    initIntro(() => { initReveal(); initPetals(); });
+    const music = initMusic();
+    initIntro(() => { initReveal(); initPetals(); music.reveal(); }, () => music.start());
 });

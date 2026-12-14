@@ -173,12 +173,15 @@
             <p class="eyebrow reveal">Moments</p>
             <h2 class="title reveal">Our Gallery</h2>
             <div class="gallery__grid">
-                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-one/1000/1300"><img loading="lazy" decoding="async" width="600" height="780" src="https://picsum.photos/seed/ma-one/600/780" alt="Gallery photo 1"></button></figure>
-                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-two/1000/1000"><img loading="lazy" decoding="async" width="600" height="600" src="https://picsum.photos/seed/ma-two/600/600" alt="Gallery photo 2"></button></figure>
-                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-three/1000/1200"><img loading="lazy" decoding="async" width="600" height="720" src="https://picsum.photos/seed/ma-three/600/720" alt="Gallery photo 3"></button></figure>
-                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-four/1000/1400"><img loading="lazy" decoding="async" width="600" height="840" src="https://picsum.photos/seed/ma-four/600/840" alt="Gallery photo 4"></button></figure>
-                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-five/1000/1100"><img loading="lazy" decoding="async" width="600" height="660" src="https://picsum.photos/seed/ma-five/600/660" alt="Gallery photo 5"></button></figure>
-                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="https://picsum.photos/seed/ma-six/1000/1300"><img loading="lazy" decoding="async" width="600" height="780" src="https://picsum.photos/seed/ma-six/600/780" alt="Gallery photo 6"></button></figure>
+                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="assets/gallery/g1f.jpg"><img loading="lazy" decoding="async" width="600" height="679" src="assets/gallery/g1t.jpg" alt="Mathew and Anjana, photo 1"></button></figure>
+                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="assets/gallery/g2f.jpg"><img loading="lazy" decoding="async" width="554" height="1200" src="assets/gallery/g2t.jpg" alt="Mathew and Anjana, photo 2"></button></figure>
+                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="assets/gallery/g3f.jpg"><img loading="lazy" decoding="async" width="600" height="750" src="assets/gallery/g3t.jpg" alt="Mathew and Anjana, photo 3"></button></figure>
+                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="assets/gallery/g4f.jpg"><img loading="lazy" decoding="async" width="554" height="1200" src="assets/gallery/g4t.jpg" alt="Mathew and Anjana, photo 4"></button></figure>
+                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="assets/gallery/g5f.jpg"><img loading="lazy" decoding="async" width="554" height="1200" src="assets/gallery/g5t.jpg" alt="Mathew and Anjana, photo 5"></button></figure>
+                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="assets/gallery/g6f.jpg"><img loading="lazy" decoding="async" width="600" height="680" src="assets/gallery/g6t.jpg" alt="Mathew and Anjana, photo 6"></button></figure>
+                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="assets/gallery/g7f.jpg"><img loading="lazy" decoding="async" width="554" height="1200" src="assets/gallery/g7t.jpg" alt="Mathew and Anjana, photo 7"></button></figure>
+                <figure class="reveal" style="--d:.1s"><button class="ph" type="button" data-lightbox="gallery" data-full="assets/gallery/g8f.jpg"><img loading="lazy" decoding="async" width="554" height="1200" src="assets/gallery/g8t.jpg" alt="Mathew and Anjana, photo 8"></button></figure>
+                <figure class="reveal"><button class="ph" type="button" data-lightbox="gallery" data-full="assets/gallery/g9f.jpg"><img loading="lazy" decoding="async" width="600" height="724" src="assets/gallery/g9t.jpg" alt="Mathew and Anjana, photo 9"></button></figure>
             </div>
         </section>
 
@@ -208,12 +211,6 @@
                         <label><input type="radio" name="attending" value="no"><b>Regretfully decline</b></label>
                     </div>
                 </div>
-                <label class="field" id="guestsField">
-                    <span>Number of guests</span>
-                    <select name="guests">
-                        <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
-                    </select>
-                </label>
                 <button class="btn btn--gold" type="submit">Send RSVP</button>
                 <p class="rsvp__status" id="rsvpStatus" role="status" aria-live="polite"></p>
             </form>
@@ -227,6 +224,11 @@
             <p class="footer__thanks">Thank you for being part of our story.</p>
         </footer>
     </main>
+
+    <!-- Music toggle (volume follows the phone's media volume) -->
+    <button class="music" id="music" type="button" hidden aria-pressed="false" aria-label="Play music">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="music__off" d="M3 3l18 18"/></svg>
+    </button>
 
     <!-- Lightbox -->
     <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
